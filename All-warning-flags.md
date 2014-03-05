@@ -2,7 +2,9 @@
 
 Find any known flag and then extract all of them from that part of the list.
 
-### As of Xcode 5
+## As of Xcode 5
+
+### Warnings
 
 - CFString-literal
 - NSObject-attribute
@@ -370,3 +372,24 @@ Find any known flag and then extract all of them from that part of the list.
 - weak-vtables
 - write-strings
 - zero-length-array
+
+### Sanitizers
+
+`-fsanitize=`…
+
+- init-order
+- use-after-return
+- use-after-scope
+- address-full
+- alignment
+- bounds
+- float-cast-overflow
+- float-divide-by-zero
+- integer-divide-by-zero
+- object-size
+- shift
+- signed-integer-overflow
+- vla-bound
+- vptr
+- unsigned-integer-overflow
+- undefined-trap
