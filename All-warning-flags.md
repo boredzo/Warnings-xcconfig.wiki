@@ -1,3 +1,7 @@
+`strings $(xcrun -f clang) | $EDITOR`
+
+Find any known flag and then extract all of them from that part of the list.
+
 ### As of Xcode 5
 
 - CFString-literal
