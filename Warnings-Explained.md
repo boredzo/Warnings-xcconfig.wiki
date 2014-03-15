@@ -48,6 +48,16 @@ The rest of the warnings, I turn on because either they make something clearer o
 </blockquote>
 <p>This is most useful when converting old code to work correctly in a 64-bit architecture. Storing a pointer into an <code>int</code> variable (such as a reference constant) when targeting an LP64 architecture is a good way to get this warning, and rightly so.</p>
 </li>
+<h4>Implicit Signedness Conversions</h4>
+<blockquote><p>Warn about implicit integer conversions that change the signedness of an integer value.</p>
+</blockquote>
+<p>Every integer type has a range, and that range is partly dependent on the sign of the type. Signed types extend down into negative territory; unsigned types don't, but have twice the reach in the positive direction.</p>
+<p>For values in the intersection, a cast from signed to unsigned or <span lang="la">vice versa</span> is harmless: the value is still in range, so it remains unchanged; no data loss occurs.</p>
+<p>For values in either difference, however, a cast that cuts that section of the number line off is a problem waiting to happen: When you have such a value, and try to put it where it won't fit, the number that comes out of the transmogrifier may make no sense.</p>
+<p>Indexes are the most common example: A large enough unsigned number, especially in a 32-bit or smaller type, becomes negative when cast to signed; inversely, a negative number may end up a very large unsigned number.</p>
+<p>These tend to be very subtle and hard-to-diagnose bugs, often requiring the interpretation of strange application behavior and eventually the examination of variables. It's much nicer to have the problem pointed out at compile time.</p>
+<p>See also: “Suspicious Implicit Conversions”.</p>
+</li>
 <li>
 <h4>Initializer Not Fully Bracketed</h4>
 <blockquote><p>Example, Here initializer for a is not fully bracketed, but that for b is fully bracketed.</p>
@@ -97,6 +107,13 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 <p>Another cleanliness warning—this one, about the cleanliness of diffs.</p>
 </li>
 <li>
+<h4>Overriding Deprecated Objective-C Methods</h4>
+<blockquote><p>Warn if an Objective-C class either subclasses a deprecated class or overrides a method that has been marked deprecated.</p>
+</blockquote>
+<p>Deprecated stuff will go away someday and tends to be a low priority for bug fixes in the meantime. (For example, Apple have explicitly said they're not fixing things in QTKit anymore. If you're still using it, it <em>will</em> break eventually, and then you will be screwed.)</p>
+<p>Calls to deprecated methods get warnings anyway. This is a different situation: generally, one where <em>you</em> will be called, according to an interface that has been wholly or partially deprecated.</p>
+<p>That deprecation means that those calls may stop coming in someday. If there's a replacement for the class or method(s) you were overriding, it would be nice to have moved to it before then.</p>
+<li>
 <h4>Sign Comparison</h4>
 <blockquote><p>Warn when a comparison between signed and unsigned values could produce an incorrect result when the signed value is converted to unsigned.</p>
 </blockquote>
@@ -107,6 +124,14 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 </blockquote>
 <p>I <em>don't</em> turn this one on, because it's unnecessary. When the multiple declarations differ significantly (e.g., one method returns an object and the other returns a <code>float</code>), the compiler will raise the warning whether it's turned on or not. When the declarations don't differ significantly (e.g., both methods return an object), the difference won't cause a problem, so you don't need to worry about it.</p>
 <p>So, you should leave this one off.</p>
+</li>
+<li>
+<h4>Suspicious Implicit Conversions</h4>
+<blockquote>
+<p>Warn about various implicit conversions that can lose information or are otherwise suspicious.</p>
+</blockquote>
+<p>The most obvious example being an implicit conversion to a smaller or less-precise type, such as passing an <code>NSUInteger</code> (e.g., from an ANDed bit mask) where a <code>BOOL</code> is expected.</p>
+<p>See also: “Implicit Signedness Conversions”.</p>
 </li>
 <li>
 <h4>Typecheck Calls to <code>printf</code>/<code>scanf</code></h4>
