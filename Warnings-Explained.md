@@ -201,6 +201,10 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
   Just the fact that Xcode includes a CERT citation in its description should be reason enough to turn this one on. But if it's not, [here's what they have to say about it](https://www.securecoding.cert.org/confluence/display/seccode/FLP30-C.+Do+not+use+floating-point+variables+as+loop+counters).
 
   Don't miss the examples, one of which “may iterate 9 or 10 times” and the other of which is, “on many implementations”, an infinite loop.
+- #### Use of '`rand`' functions
+  >Warn on uses of '<code>rand</code>', '<code>random</code>', and related functions which produce predictable random number sequences.  Use <code>arc4random</code> instead.
+  
+  Or <code>arc4random_uniform</code>, when you need a fair random number from 0 to some maximum integer, or <code>arc4random_buf</code>, when you need to fill a buffer with random bytes (and you don't need to draw on /dev/random, either directly or via <code>SecRandomCopyBytes</code>).
 
 ### Other related options
 
