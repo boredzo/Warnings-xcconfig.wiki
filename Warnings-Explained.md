@@ -30,7 +30,7 @@ The rest of the warnings, I turn on because either they make something clearer o
 <pre>#define MyParameterAssertValidFoo(foo) \
 	NSAssert1((foo) < kFooNumberOfValidFooValues, @"Invalid Foo value: %d", (foo));</pre>
 <p>When you add <code>kFooQux</code>, insert it above <code>kFooNumberOfValidFooValues</code>, and the value of <code>kFooNumberOfValidFooValues</code> will increase by one to fit it.</p>
-<p>The result is that your switch statement covers all known values for the enumeration (or you get a warning because it doesn't), and your method throws an exception (from the assertion) whenever anyone passes an unknown value.
+<p>The result is that your switch statement covers all known values for the enumeration (or you get a warning because it doesn't), and your method throws an exception (from the assertion) whenever anyone passes an unknown value.</p>
 </li>
 <li>
 <h4>Empty Loop Bodies</h4>
