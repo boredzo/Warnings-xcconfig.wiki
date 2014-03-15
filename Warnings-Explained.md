@@ -50,6 +50,20 @@ The rest of the warnings, I turn on because either they make something clearer o
 <p>This is most useful when converting old code to work correctly in a 64-bit architecture. Storing a pointer into an <code>int</code> variable (such as a reference constant) when targeting an LP64 architecture is a good way to get this warning, and rightly so.</p>
 </li>
 <li>
+<h4>Implicit Constant Conversions</h4>
+<blockquote><p>Warn about implicit conversions of constant values that cause the constant value to change, either through a loss of precision, or entirely in its meaning.</p></blockquote>
+</li>
+<li>
+<h4>Implicit Enum Conversions</h4>
+<blockquote><p>Warn about implicit conversions between different kinds of <code>enum</code> values.  For example, this can catch issues when using the wrong <code>enum</code> flag as an argument to a function or method.</p></blockquote>
+<p>With the new <a href="http://nshipster.com/ns_enum-ns_options/">strongly-typed enumerations</a>, the compiler can now tell which APIs expect which enumerated types (in most cases—some <code>enum</code>s don't yet use the new goodness). This is very helpful when you use the wrong one, which is very possible for certain pairs of similar-looking yet unrelated value names.</p>
+</li>
+<li>
+<h4>Implicit Integer to Pointer Conversions</h4>
+<blockquote><p>Warn about implicit conversions between pointers and integers.  For example, this can catch issues when one incorrectly intermixes using <code>NSNumber*</code>'s and raw integers.</p></blockquote>
+<p>Despite the name in Xcode, the description implies that this covers conversions in both directions.</p>
+</li>
+<li>
 <h4>Implicit Signedness Conversions</h4>
 <blockquote><p>Warn about implicit integer conversions that change the signedness of an integer value.</p>
 </blockquote>
