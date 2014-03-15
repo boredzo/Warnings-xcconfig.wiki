@@ -33,6 +33,10 @@ The rest of the warnings, I turn on because either they make something clearer o
 <p>The result is that your switch statement covers all known values for the enumeration (or you get a warning because it doesn't), and your method throws an exception (from the assertion) whenever anyone passes an unknown value.
 </li>
 <li>
+<h4><code>-Wextra</code></h4>
+<p>This includes a bunch of other warnings that have their own flags, but it also includes one that doesn't have a flag of its own: comparing a pointer relationally against zero. There is no good reason to have a comparison such as <code>myPtr &lt; 0</code>, and this option tells the compiler to warn you when you do that.</p>
+</li>
+<li>
 <h4>Hidden Local Variables</h4>
 <blockquote><p>Warn whenever a local variable shadows another local variable, parameter or global variable or whenever a built-in function is shadowed.</p>
 </blockquote>
