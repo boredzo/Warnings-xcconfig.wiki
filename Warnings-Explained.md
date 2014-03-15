@@ -156,13 +156,13 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 </li>
 <li>
 <h4>Typecheck Calls to <code>printf</code>/<code>scanf</code></h4>
-<blockquote><p>Check calls to printf and scanf , etc, to make sure that the arguments supplied have types appropriate to the format string specified, and that the conversions specified in the format string make sense.</p>
+<blockquote><p>Check calls to <code>printf</code> and <code>scanf</code>, etc., to make sure that the arguments supplied have types appropriate to the format string specified, and that the conversions specified in the format string make sense.</p>
 </blockquote>
-<p>The biggest reason to turn this on is that it checks your use of methods that take a <code>nil</code>-terminated list of arguments:</p>
+<p>Despite the name and description, this option <em>does</em> cover <code>stringWithFormat:</code>, <code>NSLog</code>, and friends nowadays. It's <em>really</em> good for heading off crashes from a conversion specifier that doesn't match the corresponding value, or from fewer values being passed than are described in the string (especially problematic when <code>%@</code> or <code>%s</code> are involved).</p>
+<p>You probably also want to use <code>-Wformat=2</code> (in “Other Warning Flags”), which <a href="http://stackoverflow.com/q/15171017/30461">enables at least one extra check</a>. Notably, this will warn if you pass a non-literal string for the format. Among the kinds of bugs that catches: the common rookie mistake of passing user or file or even network input there.</p>
+<p>If you still have code that pre-dates <a href="http://nshipster.com/at-compiler-directives/">object literals</a>, then the biggest reason to turn this on is that it checks your use of methods that take a <code>nil</code>-terminated list of arguments:</p>
 <pre>NSArray *array = [NSArray arrayWithObjects:@"foo", @"bar"];</pre>
-<p>That message should have a <code>nil</code> after the last argument. With this warning turned on, the compiler will point out that I don't.</p>
-<p>The ostensible main reason to turn this on is to have the compiler check your uses of <code>printf</code> and <code>scanf</code> formats. I don't use <code>printf</code> often (and I never use <code>scanf</code>), so that's not so important for me, but when I do, this could come in handy.</p>
-<p><del>Sadly, <a href="x-radar://problem/7375186">it doesn't work on <code>NSLog</code> calls.</a></del> This has been fixed in Clang as of 2013. Your <code>printf</code>, <code>NSLog</code>, and <code>stringWithFormat</code> calls all get checked (despite the name of the setting not having changed).</p>
+<p>That message should have a <code>nil</code> after the last argument. With this warning turned on, the compiler will point out that I don't. (The ideal fix, of course, is to replace this with a <code>@[ … ]</code> literal.)</p>
 </li>
 <li>
 <h4>Undeclared Selector</h4>
