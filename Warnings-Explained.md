@@ -1,4 +1,4 @@
-(Imported from [the original blog post](http://boredzo.org/blog/archives/2009-11-07/warnings).)
+(Imported from [the original blog post](http://boredzo.org/blog/archives/2009-11-07/warnings) and updated.)
 
 ----
 
