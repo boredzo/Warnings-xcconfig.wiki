@@ -49,6 +49,7 @@ The rest of the warnings, I turn on because either they make something clearer o
 </blockquote>
 <p>This is most useful when converting old code to work correctly in a 64-bit architecture. Storing a pointer into an <code>int</code> variable (such as a reference constant) when targeting an LP64 architecture is a good way to get this warning, and rightly so.</p>
 </li>
+<li>
 <h4>Implicit Signedness Conversions</h4>
 <blockquote><p>Warn about implicit integer conversions that change the signedness of an integer value.</p>
 </blockquote>
@@ -114,6 +115,7 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 <p>Deprecated stuff will go away someday and tends to be a low priority for bug fixes in the meantime. (For example, Apple have explicitly said they're not fixing things in QTKit anymore. If you're still using it, it <em>will</em> break eventually, and then you will be screwed.)</p>
 <p>Calls to deprecated methods get warnings anyway. This is a different situation: generally, one where <em>you</em> will be called, according to an interface that has been wholly or partially deprecated.</p>
 <p>That deprecation means that those calls may stop coming in someday. If there's a replacement for the class or method(s) you were overriding, it would be nice to have moved to it before then.</p>
+</li>
 <li>
 <h4>Sign Comparison</h4>
 <blockquote><p>Warn when a comparison between signed and unsigned values could produce an incorrect result when the signed value is converted to unsigned.</p>
