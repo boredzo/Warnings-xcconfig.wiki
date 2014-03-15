@@ -153,6 +153,6 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 <blockquote><p>Activating this setting will cause Xcode to run the Clang static analysis tool on qualifying source files.</p>
 </blockquote>
 <p>The Clang Static Analyzer is the find-your-bugs-for-you tool you've heard so much about. This setting makes Xcode run it whenever you build. Thus, every build, you get all those <del>warnings</del> errors <em>and</em> your analysis results.</p>
-<p>Whenever possible, I leave this on; if there's a source file that it takes a long time to analyze (e.g., GrowlPluginController.m), then I turn it off, but only then.</p>
+<p>Whenever possible, I leave this on; if there's a source file that it takes a long time to analyze, then I turn it off, but only then.</p>
 </li>
 </ul>
