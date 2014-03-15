@@ -188,6 +188,15 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 <p>You may notice that I <em>don't</em> turn on Unused Parameters. Most times when I trip that warning, it's a callback function or method, so I can't get rid of the argument. Rather than litter my code with bright yellow <code>#pragma unused(<var>foo</var>)</code> directives, I prefer to just turn this one off. (See my rule above about less code being better.)</li>
 </ul>
 
+### Analyzer options
+
+- #### Floating Point Value used as Loop Counter
+  > Warn on using a floating point value as a loop counter (CERT: FLP30-C, FLP30-CPP).
+
+  Just the fact that Xcode includes a CERT citation in its description should be reason enough to turn this one on. But if it's not, [here's what they have to say about it](https://www.securecoding.cert.org/confluence/display/seccode/FLP30-C.+Do+not+use+floating-point+variables+as+loop+counters).
+
+  Don't miss the examples, one of which “may iterate 9 or 10 times” and the other of which is, “on many implementations”, an infinite loop.
+
 ### Other related options
 
 <p>Once I have turned on all of these warnings and then eradicated them from my code, I turn on two more build settings:</p>
