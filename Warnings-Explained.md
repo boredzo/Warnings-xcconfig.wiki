@@ -35,6 +35,7 @@ The rest of the warnings, I turn on because either they make something clearer o
 <li>
 <h4><code>-Wextra</code></h4>
 <p>This includes a bunch of other warnings that have their own flags, but it also includes one that doesn't have a flag of its own: comparing a pointer relationally against zero. There is no good reason to have a comparison such as <code>myPtr &lt; 0</code>, and this option tells the compiler to warn you when you do that.</p>
+<p>I do add <code>-Wno-unused-parameter</code> to this one, since <code>-Wextra</code> includes <code>-Wunused-parameter</code> and I find that warning to be one of the worst noise offenders. (See “Unused Parameter”, below.)</p>
 </li>
 <li>
 <h4>Hidden Local Variables</h4>
