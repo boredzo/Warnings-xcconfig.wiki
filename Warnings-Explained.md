@@ -68,6 +68,11 @@ The rest of the warnings, I turn on because either they make something clearer o
 <p>Despite the name in Xcode, the description implies that this covers conversions in both directions.</p>
 </li>
 <li>
+<h4>Implicit retain of '<code>self</code>' within blocks</h4>
+<blockquote><p>Warn about implicit retains of '<code>self</code>' within blocks, which can create a retain-cycle.</p></blockquote>
+<p>The obvious case is actually saying <code>self</code>, but it's also possible to implicitly refer to <code>self</code> by accessing an instance variable within the block (such an expression is implicitly <code>self-&gt;_myIvar</code>). If you can't find a single <code>self</code> anywhere in the block, then it's probably that.</p>
+</li>
+<li>
 <h4>Implicit Signedness Conversions</h4>
 <blockquote><p>Warn about implicit integer conversions that change the signedness of an integer value.</p>
 </blockquote>
