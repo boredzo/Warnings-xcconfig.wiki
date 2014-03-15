@@ -176,6 +176,11 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 <p>Another benefit of this warning is that you can use it to get a warning when you pass a wrong key to a KVC, KVO, KVV, or Bindings method. <a href="http://zathras.de/blog-safe-key-value-coding.htm">Uli Kusterer has a macro for that.</a></p>
 </li>
 <li>
+<h4><code>-Wunreachable-code</code></h4>
+<p>You might think that having code that simply doesn't get run wouldn't be that major of a problem. <a href="http://www.wired.com/threatlevel/2014/02/gotofail/">You would be wrong.</a></p>
+<p>(I should point out that, as of Xcode 5.0.2 and [2b3ef4], this option doesn't actually catch my reduced version of that bug. I'm not sure if it's my error or Clang's.)</p>
+</li>
+<li>
 <h4>Unused Functions</h4>
 <blockquote><p>Warn whenever a static function is declared but not defined or a non-inline static function is unused.</p>
 </blockquote>
