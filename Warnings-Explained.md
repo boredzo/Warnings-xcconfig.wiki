@@ -5,7 +5,7 @@
 There are some warnings I don’t turn on, for any of several reasons:
 
 - They’re inapplicable. For example, “‘Effective C++’ Violations” doesn’t apply to me, because I don’t write C++ code.
-- They don’t help anything. An example is “Four Character Literals”, which is about 'abcd' literals for four-byte-code types such as OSType. These sacrifice something convenient for no benefit, so I leave them off.
+- They don’t help anything. An example is “Four Character Literals”, which is about <code>'abcd'</code> literals for four-byte-code types such as OSType. These sacrifice something convenient for no benefit, so I leave them off.
 - They are impossible for me to fix. An example is “Multiple Definition Types for Selector”. Cocoa raises that one all over its headers, and I can’t do anything about Cocoa.
 
 The rest of the warnings, I turn on because either they make something clearer or they tell me about either real or potential (i.e., future real) bugs. They are:
