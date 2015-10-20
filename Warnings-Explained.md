@@ -203,7 +203,7 @@ NSRect doesNotWarn = { { 0.0f, 0.0f }, { 640.0f, 480.0f } };</pre>
 - #### Floating Point Value used as Loop Counter
   > Warn on using a floating point value as a loop counter (CERT: FLP30-C, FLP30-CPP).
 
-  Just the fact that Xcode includes a CERT citation in its description should be reason enough to turn this one on. But if it's not, [here's what they have to say about it](https://www.securecoding.cert.org/confluence/display/seccode/FLP30-C.+Do+not+use+floating-point+variables+as+loop+counters).
+  Just the fact that Xcode includes a CERT citation in its description should be reason enough to turn this one on. But if it's not, [here's what they have to say about it](https://www.securecoding.cert.org/confluence/display/c/FLP30-C.+Do+not+use+floating-point+variables+as+loop+counters).
 
   Don't miss the examples, one of which “may iterate 9 or 10 times” and the other of which is, “on many implementations”, an infinite loop.
 - #### Use of '`rand`' functions
